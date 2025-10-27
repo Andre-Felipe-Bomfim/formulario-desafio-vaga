@@ -1,6 +1,6 @@
-# Desafio: Formulário Multi-Etapas em Angular
+# Desafio: Formulário em Angular
 
-Este projeto é uma solução para um desafio de Angular focado na criação de um formulário dinâmico de múltiplas etapas, utilizando **Angular Reactive Forms**.
+Este projeto é uma solução para um desafio de Angular focado na criação de um formulário, utilizando **Angular Reactive Forms**.
 
 O objetivo principal era demonstrar o controle de validações por etapas, gerenciamento de estado dos campos (habilitar/desabilitar) e a exibição de um resumo final.
 
