@@ -1,0 +1,124 @@
+<main>
+  <h1>Formulário</h1>
+
+  <div *ngIf="!submitted">
+    <form [formGroup]="mainForm">
+
+      <fieldset formGroupName="dadosBasicos" [hidden]="currentStep !== 1">
+        <legend>Etapa 1: Dados Básicos</legend>
+
+        <div class="form-field">
+          <label>Nome Completo:</label>
+          <input formControlName="nome" [class.invalid]="isInvalid('nome', dadosBasicos)">
+          <div *ngIf="isInvalid('nome', dadosBasicos)" class="error-message">
+            {{ getErrorMessage('nome', dadosBasicos) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>E-mail:</label>
+          <input formControlName="email" type="email" [class.invalid]="isInvalid('email', dadosBasicos)">
+          <div *ngIf="isInvalid('email', dadosBasicos)" class="error-message">
+            {{ getErrorMessage('email', dadosBasicos) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Telefone:</label>
+          <input formControlName="telefone" type="tel" [class.invalid]="isInvalid('telefone', dadosBasicos)">
+          <div *ngIf="isInvalid('telefone', dadosBasicos)" class="error-message">
+            {{ getErrorMessage('telefone', dadosBasicos) }}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset formGroupName="infoProfissionais" [hidden]="currentStep !== 2">
+        <legend>Etapa 2: Informações Profissionais</legend>
+
+        <div class="form-field">
+          <label>Cargo Pretendido:</label>
+          <input formControlName="cargo" [class.invalid]="isInvalid('cargo', infoProfissionais)">
+          <div *ngIf="isInvalid('cargo', infoProfissionais)" class="error-message">
+            {{ getErrorMessage('cargo', infoProfissionais) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Pretensão Salarial:</label>
+          <input formControlName="pretensao" type="number" [class.invalid]="isInvalid('pretensao', infoProfissionais)">
+          <div *ngIf="isInvalid('pretensao', infoProfissionais)" class="error-message">
+            {{ getErrorMessage('pretensao', infoProfissionais) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Possui experiência na área?</label>
+          <select formControlName="experiencia" [class.invalid]="isInvalid('experiencia', infoProfissionais)">
+            <option value="" disabled>Selecione...</option>
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+          </select>
+          <div *ngIf="isInvalid('experiencia', infoProfissionais)" class="error-message">
+            {{ getErrorMessage('experiencia', infoProfissionais) }}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset formGroupName="endereco" [hidden]="currentStep !== 3">
+        <legend>Etapa 3: Endereço</legend>
+
+         <div class="form-field">
+          <label>CEP:</label>
+          <input formControlName="cep" [class.invalid]="isInvalid('cep', endereco)">
+          <div *ngIf="isInvalid('cep', endereco)" class="error-message">
+            {{ getErrorMessage('cep', endereco) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Logradouro:</label>
+          <input formControlName="logradouro" [class.invalid]="isInvalid('logradouro', endereco)">
+          <div *ngIf="isInvalid('logradouro', endereco)" class="error-message">
+            {{ getErrorMessage('logradouro', endereco) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Cidade:</label>
+          <input formControlName="cidade" [class.invalid]="isInvalid('cidade', endereco)">
+          <div *ngIf="isInvalid('cidade', endereco)" class="error-message">
+            {{ getErrorMessage('cidade', endereco) }}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>UF:</label>
+          <input formControlName="uf" maxlength="2" [class.invalid]="isInvalid('uf', endereco)">
+          <div *ngIf="isInvalid('uf', endereco)" class="error-message">
+            {{ getErrorMessage('uf', endereco) }}
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="navigation-buttons">
+        <button type="button" *ngIf="currentStep > 1" (click)="prevStep()">
+          Voltar
+        </button>
+        <button type="button" *ngIf="currentStep < 3" (click)="nextStep()">
+          Avançar
+        </button>
+        <button type="button" *ngIf="currentStep === 3" (click)="onSubmit()">
+          Enviar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="submitted" class="summary">
+    <h2>Resumo dos Dados Enviados</h2>
+    <p>Obrigado! Aqui estão os dados que você preencheu:</p>
+    <pre>{{ finalSummary }}</pre>
+    <button type="button" (click)="restart()">Reiniciar Formulário</button>
+  </div>
+
+</main>
